@@ -33,7 +33,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseCors("AllowAngularDev");
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
 

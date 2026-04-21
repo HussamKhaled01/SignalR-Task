@@ -1,0 +1,449 @@
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0c29, #1a1a2e, #16213e);
+  padding: 1rem;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+}
+
+.login-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1.5rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-icon i {
+  font-size: 2rem;
+  color: #fff;
+}
+
+.login-card h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #e0e0ff;
+  margin: 0 0 0.5rem;
+}
+
+.login-subtitle {
+  color: #8888aa;
+  margin: 0 0 2rem;
+  font-size: 0.95rem;
+}
+
+.login-input-group {
+  margin-bottom: 1.5rem;
+}
+
+.dashboard {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0c29, #1a1a2e, #16213e);
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-logo {
+  font-size: 1.75rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-left h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #e0e0ff;
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #ff6b6b;
+  font-weight: 500;
+}
+
+.connection-status i {
+  font-size: 0.55rem;
+}
+
+.connection-status.connected {
+  color: #51cf66;
+}
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(102, 126, 234, 0.15);
+  color: #a5b4fc;
+  padding: 0.4rem 0.85rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.notifications-card {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+}
+
+.dashboard-card {
+  --p-card-background: rgba(255, 255, 255, 0.03);
+  --p-card-border-color: rgba(255, 255, 255, 0.08);
+  --p-card-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+:host ::ng-deep .dashboard-card .p-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e0e0ff;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.card-header i {
+  font-size: 1.1rem;
+  color: #a5b4fc;
+}
+
+.card-badge {
+  margin-left: auto;
+  background: rgba(102, 126, 234, 0.15);
+  color: #a5b4fc;
+  padding: 0.2rem 0.65rem;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-input-area {
+  margin-bottom: 1rem;
+}
+
+.chat-input {
+  margin-bottom: 0;
+  margin-top: 1rem;
+}
+
+.message-list {
+  max-height: 280px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.message-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.message-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.message-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 200px;
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.85rem;
+  background: rgba(102, 126, 234, 0.08);
+  border-radius: 10px;
+  color: #c8d0f0;
+  font-size: 0.9rem;
+  border-left: 3px solid #667eea;
+  animation: slideIn 0.3s ease;
+}
+
+.notification-item i {
+  color: #a5b4fc;
+  font-size: 0.85rem;
+}
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.chat-bubble {
+  max-width: 80%;
+  padding: 0.65rem 1rem;
+  border-radius: 14px;
+  animation: slideIn 0.3s ease;
+}
+
+.chat-bubble.sent {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-bubble.received {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.06);
+  color: #d0d0e8;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-bubble.system {
+  align-self: center;
+  max-width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  color: #a5b4fc;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.chat-bubble.system.join {
+  background: rgba(81, 207, 102, 0.1);
+  color: #51cf66;
+  border-color: rgba(81, 207, 102, 0.2);
+}
+
+.chat-bubble.system.leave {
+  background: rgba(255, 107, 107, 0.1);
+  color: #ff6b6b;
+  border-color: rgba(255, 107, 107, 0.2);
+}
+
+.bubble-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.2rem;
+}
+
+.bubble-header strong {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.bubble-header small {
+  font-size: 0.65rem;
+  opacity: 0.6;
+}
+
+.chat-bubble p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  color: #555580;
+}
+
+.empty-state i {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.room-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.room-name-display {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #a5b4fc;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.support-fab {
+  position: fixed !important;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1000;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(118, 75, 162, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 0 12px rgba(118, 75, 162, 0);
+  }
+}
+
+:host ::ng-deep .support-fab .p-button {
+  width: 60px !important;
+  height: 60px !important;
+  font-size: 1.5rem;
+}
+
+.support-overlay {
+  position: fixed;
+  bottom: 6.5rem;
+  right: 2rem;
+  z-index: 999;
+  width: 380px;
+  animation: slideUp 0.3s ease;
+}
+
+@media (max-width: 480px) {
+  .support-overlay {
+    width: calc(100vw - 2rem);
+    right: 1rem;
+    bottom: 5.5rem;
+  }
+}
+
+.support-chat-card {
+  --p-card-background: rgba(15, 12, 41, 0.95);
+  --p-card-border-color: rgba(255, 255, 255, 0.1);
+  --p-card-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+:host ::ng-deep .support-chat-card .p-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+}
+
+.support-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.support-header>div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.support-messages {
+  max-height: 250px;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

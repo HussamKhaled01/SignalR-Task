@@ -1,0 +1,254 @@
+<p-toast position="top-right" />
+
+@if (!isConnected()) {
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-icon">
+      <i class="pi pi-comments"></i>
+    </div>
+    <h1>SignalR Real-Time Hub</h1>
+    <p class="login-subtitle">Enter your User ID to connect to the hub</p>
+
+    <div class="login-input-group">
+      <p-inputGroup>
+        <p-inputGroupAddon>
+          <i class="pi pi-user"></i>
+        </p-inputGroupAddon>
+        <input id="login-user-id" pInputText placeholder="Enter your User ID (e.g., john)" [ngModel]="userId()"
+          (ngModelChange)="userId.set($event)" (keydown.enter)="connect()" />
+      </p-inputGroup>
+    </div>
+
+    <p-button id="btn-connect" label="Connect to Hub" icon="pi pi-sign-in" [style]="{ width: '100%' }"
+      (click)="connect()" [disabled]="!userId()" />
+  </div>
+</div>
+}
+
+
+@if (isConnected()) {
+<div class="dashboard">
+
+  <header class="dashboard-header">
+    <div class="header-left">
+      <i class="pi pi-comments header-logo"></i>
+      <h1>SignalR Dashboard</h1>
+    </div>
+    <div class="header-right">
+      <span class="connection-status" [class.connected]="signalrService.connectionStatus() === 'Connected'">
+        <i class="pi pi-circle-fill"></i>
+        {{ signalrService.connectionStatus() }}
+      </span>
+      <span class="user-badge">
+        <i class="pi pi-user"></i>
+        {{ signalrService.currentUserId() }}
+      </span>
+    </div>
+  </header>
+
+  <div class="dashboard-grid">
+
+    <p-card id="notifications-panel" class="dashboard-card notifications-card">
+      <ng-template #header>
+        <div class="card-header">
+          <i class="pi pi-megaphone"></i>
+          <span>Global Notifications</span>
+          <span class="card-badge">Clients.All</span>
+        </div>
+      </ng-template>
+
+      <div class="card-input-area">
+        <p-inputGroup>
+          <input id="notification-input" pInputText placeholder="Type a system notification..."
+            [ngModel]="notificationText()" (ngModelChange)="notificationText.set($event)"
+            (keydown.enter)="sendNotification()" />
+          <p-button id="btn-send-notification" icon="pi pi-send" (click)="sendNotification()"
+            [disabled]="!notificationText()" />
+        </p-inputGroup>
+      </div>
+
+      <div class="message-list notification-list">
+        @for (notification of signalrService.notifications(); track $index) {
+        <div class="notification-item">
+          <i class="pi pi-bell"></i>
+          <span>{{ notification }}</span>
+        </div>
+        } @empty {
+        <div class="empty-state">
+          <i class="pi pi-inbox"></i>
+          <p>No notifications yet</p>
+        </div>
+        }
+      </div>
+    </p-card>
+
+    <p-card id="private-chat-panel" class="dashboard-card private-card">
+      <ng-template #header>
+        <div class="card-header">
+          <i class="pi pi-lock"></i>
+          <span>Private Chat</span>
+          <span class="card-badge">Clients.User</span>
+        </div>
+      </ng-template>
+
+      <!-- Target user selection -->
+      <div class="card-input-area">
+        <p-inputGroup>
+          <p-inputGroupAddon>
+            <i class="pi pi-at"></i>
+          </p-inputGroupAddon>
+          <input id="target-user-input" pInputText placeholder="Target User ID" [ngModel]="targetUserId()"
+            (ngModelChange)="targetUserId.set($event)" />
+        </p-inputGroup>
+      </div>
+
+      <!-- Chat messages area -->
+      <div class="message-list chat-messages">
+        @for (msg of signalrService.privateMessages(); track $index) {
+        <div class="chat-bubble" [class.sent]="msg.user === signalrService.currentUserId()"
+          [class.received]="msg.user !== signalrService.currentUserId()">
+          <div class="bubble-header">
+            <strong>{{ msg.user === signalrService.currentUserId() ? 'You' : msg.user }}</strong>
+            <small>{{ msg.time | date:'shortTime' }}</small>
+          </div>
+          <p>{{ msg.message }}</p>
+        </div>
+        } @empty {
+        <div class="empty-state">
+          <i class="pi pi-comments"></i>
+          <p>No messages yet</p>
+        </div>
+        }
+      </div>
+
+      <div class="card-input-area chat-input">
+        <p-inputGroup>
+          <input id="private-message-input" pInputText placeholder="Type a private message..."
+            [ngModel]="privateMessageText()" (ngModelChange)="privateMessageText.set($event)"
+            (keydown.enter)="sendPrivateMessage()" />
+          <p-button id="btn-send-private" icon="pi pi-send" (click)="sendPrivateMessage()"
+            [disabled]="!privateMessageText() || !targetUserId()" />
+        </p-inputGroup>
+      </div>
+    </p-card>
+
+    <p-card id="group-room-panel" class="dashboard-card room-card">
+      <ng-template #header>
+        <div class="card-header">
+          <i class="pi pi-users"></i>
+          <span>Group Room</span>
+          <span class="card-badge">Clients.Group</span>
+        </div>
+      </ng-template>
+
+      <div class="card-input-area room-controls">
+        @if (!hasJoinedRoom()) {
+        <p-inputGroup>
+          <p-inputGroupAddon>
+            <i class="pi pi-hashtag"></i>
+          </p-inputGroupAddon>
+          <input id="room-name-input" pInputText placeholder="Room name (e.g., general)" [ngModel]="roomName()"
+            (ngModelChange)="roomName.set($event)" (keydown.enter)="joinRoom()" />
+          <p-button id="btn-join-room" icon="pi pi-sign-in" label="Join" (click)="joinRoom()"
+            [disabled]="!roomName()" />
+        </p-inputGroup>
+        } @else {
+        <div class="room-info">
+          <span class="room-name-display">
+            <i class="pi pi-hashtag"></i> {{ currentRoom() }}
+          </span>
+          <p-button id="btn-leave-room" icon="pi pi-sign-out" label="Leave" severity="danger" [outlined]="true"
+            size="small" (click)="leaveRoom()" />
+        </div>
+        }
+      </div>
+
+      <div class="message-list chat-messages">
+        @for (msg of signalrService.roomMessages(); track $index) {
+        <div class="chat-bubble" [class.sent]="msg.user === signalrService.currentUserId()"
+          [class.received]="msg.user !== signalrService.currentUserId() && msg.user !== 'System'"
+          [class.system]="msg.user === 'System'" [class.join]="msg.type === 'join'"
+          [class.leave]="msg.type === 'leave'">
+          <div class="bubble-header">
+            <strong>{{ msg.user === signalrService.currentUserId() ? 'You' : msg.user }}</strong>
+            <small>{{ msg.time | date:'shortTime' }}</small>
+          </div>
+          <p>{{ msg.message }}</p>
+        </div>
+        } @empty {
+        <div class="empty-state">
+          <i class="pi pi-users"></i>
+          <p>Join a room to start chatting</p>
+        </div>
+        }
+      </div>
+
+      @if (hasJoinedRoom()) {
+      <div class="card-input-area chat-input">
+        <p-inputGroup>
+          <input id="room-message-input" pInputText placeholder="Type a message to the room..."
+            [ngModel]="roomMessageText()" (ngModelChange)="roomMessageText.set($event)"
+            (keydown.enter)="sendRoomMessage()" />
+          <p-button id="btn-send-room-message" icon="pi pi-send" (click)="sendRoomMessage()"
+            [disabled]="!roomMessageText()" />
+        </p-inputGroup>
+      </div>
+      }
+    </p-card>
+
+  </div>
+
+
+  <p-button id="btn-support-toggle" class="support-fab" icon="pi pi-question-circle" [rounded]="true" [raised]="true"
+    severity="contrast" size="large" (click)="toggleSupport()" pBadge
+    [value]="signalrService.supportMessages().length > 0 ? signalrService.supportMessages().length + '' : ''" />
+
+  @if (supportOpen()) {
+  <div class="support-overlay">
+    <p-card id="support-chat-panel" class="support-chat-card">
+      <ng-template #header>
+        <div class="card-header support-header">
+          <div>
+            <i class="pi pi-question-circle"></i>
+            <span>Support Chat</span>
+          </div>
+          <p-button id="btn-close-support" icon="pi pi-times" [rounded]="true" [text]="true" severity="secondary"
+            size="small" (click)="closeSupport()" />
+        </div>
+      </ng-template>
+
+      <div class="message-list chat-messages support-messages">
+        @for (msg of signalrService.supportMessages(); track $index) {
+        <div class="chat-bubble" [class.sent]="msg.user === signalrService.currentUserId()"
+          [class.received]="msg.user !== signalrService.currentUserId() && msg.user !== 'System'"
+          [class.system]="msg.user === 'System'" [class.join]="msg.type === 'join'"
+          [class.leave]="msg.type === 'leave'">
+          <div class="bubble-header">
+            <strong>{{ msg.user === signalrService.currentUserId() ? 'You' : msg.user }}</strong>
+            <small>{{ msg.time | date:'shortTime' }}</small>
+          </div>
+          <p>{{ msg.message }}</p>
+        </div>
+        } @empty {
+        <div class="empty-state">
+          <i class="pi pi-heart"></i>
+          <p>How can we help you?</p>
+        </div>
+        }
+      </div>
+
+      <div class="card-input-area chat-input">
+        <p-inputGroup>
+          <input id="support-message-input" pInputText placeholder="Describe your issue..."
+            [ngModel]="supportMessageText()" (ngModelChange)="supportMessageText.set($event)"
+            (keydown.enter)="sendSupportMessage()" />
+          <p-button id="btn-send-support" icon="pi pi-send" (click)="sendSupportMessage()"
+            [disabled]="!supportMessageText()" />
+        </p-inputGroup>
+      </div>
+    </p-card>
+  </div>
+  }
+
+</div>
+}
